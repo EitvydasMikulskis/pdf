@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\Student;
 use App\Rules\ValidPhoneNumber;
 use Illuminate\Http\Request;
-use App\Models\Student;
 use App\Models\City;
 
 class StudentController extends Controller
@@ -100,6 +101,15 @@ class StudentController extends Controller
         ]);
 
         return back()->with('success', 'Telefono numeris galioja!');
+    }
+
+    public function exportPdf()
+    {
+        $students = Student::limit(20)->get();
+
+        $pdf = Pdf::loadView('pdf.students', compact('students'));
+
+        return $pdf->stream('studentai.pdf');
     }
 }
 

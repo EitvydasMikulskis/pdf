@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentController;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PDFController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -78,3 +79,6 @@ Route::get('/settings-test', function () {
 
 Route::get('/phone-validation', [StudentController::class, 'phoneForm']);
 Route::post('/phone-validation', [StudentController::class, 'validatePhone']);
+
+Route::get('/generate-pdf', [PDFController::class, 'generatePDF']);
+Route::get('/students/pdf', [StudentController::class, 'exportPdf']);
